@@ -9,26 +9,44 @@ from soil_moisture import SoilMoistureSensor
 from buzzer import Buzzer
 from pompa import Pompa
 from oled_display import OledDisplay
-
+import ujson
 
 # ==============================================================================
 # CONFIGURAZIONE E COSTANTI LOCALI
 # ==============================================================================
 OFFLINE = True
 
-PIN_US_TRIG = 5
-PIN_US_ECHO = 18
-PIN_IR = 27
+#sensore a ultrasuoni: vcc verde, ground marrone
+PIN_US_TRIG = 5 #cavo giallo
+PIN_US_ECHO = 18 #cavo rosso
+
+#sensore a infrarossi: 
+PIN_IR = 27 #cavo arancione
+
+#bottoni
 PIN_BTN_1 = 32          # breve: schermata OLED | lunga: reset
 PIN_BTN_2 = 33          # breve: AUTO/MANUAL    | lunga: pompa in MANUAL
-PIN_DHT = 4
-PIN_LED_R = 25
-PIN_LED_G = 26
-PIN_LED_B = 14
+
+#sensore dht22
+PIN_DHT = 4 #cavo blu
+
+#led rgb
+#PIN GROUND CON CAVO MARRONE
+PIN_LED_R = 25 #cavo rosso
+PIN_LED_G = 26 #cavo verde
+PIN_LED_B = 14 #cavo blu
+
+#fotoresistore
 PIN_LDR = 34
-PIN_SOIL = 35
-PIN_BUZZER = 12
-PIN_POMPA_RELE = 16
+
+#sensore di umidità terreno
+PIN_SOIL = 35 #cavo viola
+
+#buzzer
+PIN_BUZZER = 12 #cavo viola
+
+#pompino
+PIN_POMPA_RELE = 16 #cavo arancione
 PIN_OLED_SDA = 21
 PIN_OLED_SCL = 22
 
@@ -71,6 +89,7 @@ last_us_ms = None
 last_water_ms = None
 last_oled_ms = None
 last_report_ms = None
+ir_active = None
 
 
 # ==============================================================================
@@ -212,22 +231,88 @@ def update_oled(ir_active, soil_pct, light_pct, water_pct, now):
             water_pct=water_pct,
         )
 
-
-def report_status(soil_pct, light_pct, now):
+#nota: report status ha bisogno soltanto di soil_pct, light_pct, ir_active e di now; il resto è globale
+def report_status(soil_pct, light_pct, ir_active, now):
     global last_report_ms
     if last_report_ms is None or ticks_diff(now, last_report_ms) >= INTERVAL_REPORT_MS:
         last_report_ms = now
+        pump_on = pompa.sta_irrigando()
         stats = pompa.statistiche_acqua()
-        print(
-            "[report] mode={} pump={} soil={:.1f}% water={} light={:.1f}% stats={}".format(
-                mode,
-                "ON" if pompa.sta_irrigando() else "OFF",
-                soil_pct,
-                "--" if water_pct is None else "{:.1f}%".format(water_pct),
-                light_pct,
-                stats,
-            )
-        )
+
+        payload_dict = {
+            "ir":ir_active
+            "mode": mode,
+            "pump": pump_on,
+            "soil_pct": None if soil_pct is None else round(soil_pct, 1),
+            "water_pct": None if water_pct is None else round(water_pct, 1),
+            "light_pct": None if light_pct is None else round(light_pct, 1),
+            "stats": stats,
+        }
+
+        payload_json = ujson.dumps(payload_dict)
+        print(payload_json)
+        return payload_json
+
+    return None
+        
+# ================================================================
+# Logica di gestione MQTT
+# ================================================================
+
+def sub_cb(topic, msg):
+  print((topic, msg))
+  if topic == b'plantcare/comando/notte':
+    print('PlantCare ha ricevuto comando notte.')
+    #passaggio in night mode
+    if msg == b'true':
+        night_mode=True
+    else:
+        night_mode=False
+  if topic == b'plantcare/comando/pompa' and msg == b'true':
+    print('PlantCare ha ricevuto comando pompa.')
+    #irrigazione temporizzata
+    pompa.irriga(durata_auto_s)
+  if topic == b'plantcare/comando/mode':
+    print('PlantCare ha ricevuto comando mode.')
+    #passaggio modalità automatica-manuale
+    if msg == b'true':
+        mode="MANUAL"
+    else:
+        mode="AUTO"
+    
+
+def connect_and_subscribe():
+  global client_id, mqtt_server, topic_night,topic_mode,topic_pump
+  client = MQTTClient(client_id, mqtt_server, user=mqtt_user, password=mqtt_pass)
+  client.set_callback(sub_cb)
+  client.connect()
+  client.subscribe(topic_night)
+  client.subscribe(topic_mode)
+  client.subscribe(topic_pump)
+  print('Connected to %s MQTT broker (HiveMQ), subscribed to %s, %s, %s topics' % (mqtt_server, topic_night, topic_mode, topic_pump))
+  return client
+
+def restart_and_reconnect():
+  print('Failed to connect to MQTT broker. Reconnecting...')
+  time.sleep(10)
+  machine.reset()
+
+try:
+  client = connect_and_subscribe()
+except OSError as e:
+  restart_and_reconnect()
+
+while True:
+  try:
+    client.check_msg()
+    if (time.time() - last_message) > message_interval:
+      #msg è un file json
+      msg = report_status(soil_pct, light_pct,ir_active, now)
+      client.publish(topic_telemetry,msg)
+      last_message = time.time()
+      counter += 1
+  except OSError as e:
+    restart_and_reconnect()
 
 
 # ==============================================================================
@@ -249,4 +334,4 @@ while True:
     handle_irrigation(soil_pct, now)
     update_feedback(soil_pct)
     update_oled(ir_active, soil_pct, light_pct, now)
-    report_status(soil_pct, light_pct, now)
+    report_status(soil_pct, light_pct, ir_active, now)
