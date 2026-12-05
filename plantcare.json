@@ -1,0 +1,1287 @@
+[
+    {
+        "id": "d155d91e31080b0d",
+        "type": "tab",
+        "label": "PlantCare",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1c7f264bfa2dfa21",
+        "type": "group",
+        "z": "d155d91e31080b0d",
+        "style": {
+            "stroke": "#b2aca2",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#dfdcd7"
+        },
+        "nodes": [
+            "7bc4b35bee8683d5",
+            "cdd4b28c57a75450"
+        ],
+        "x": 74,
+        "y": 1239,
+        "w": 312,
+        "h": 122
+    },
+    {
+        "id": "aafbe2cf7db809b3",
+        "type": "ui-switch",
+        "z": "d155d91e31080b0d",
+        "name": "Auto/Manual",
+        "label": "Modalità manuale",
+        "group": "f0e2efb103f7933a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "plantcare/comando/mode",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 150,
+        "y": 860,
+        "wires": [
+            [
+                "63d1d682bbcdf990"
+            ]
+        ]
+    },
+    {
+        "id": "5f3a4181da084e77",
+        "type": "ui-button",
+        "z": "d155d91e31080b0d",
+        "group": "1d68c52ce9b39ec8",
+        "name": "Irriga",
+        "label": "Irriga",
+        "order": 1,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "drop",
+        "iconPosition": "left",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "plantcare/comando/pompa",
+        "topicType": "msg",
+        "buttonColor": "blue",
+        "textColor": "white",
+        "iconColor": "blue",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 130,
+        "y": 900,
+        "wires": [
+            [
+                "1cad3d07a015b55c"
+            ]
+        ]
+    },
+    {
+        "id": "fb67778be28d0854",
+        "type": "ui-notification",
+        "z": "d155d91e31080b0d",
+        "ui": "bd0df132f7213cdf",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Oggetto rilevato",
+        "x": 460,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "21878eae1a4f6730",
+        "type": "ui-slider",
+        "z": "d155d91e31080b0d",
+        "group": "dd8ac307c9ae8899",
+        "name": "Umidità minima",
+        "label": "Umidità minima (%)",
+        "tooltip": "",
+        "order": 2,
+        "width": "0",
+        "height": "0",
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "true",
+        "min": "20",
+        "max": "80",
+        "step": "5",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "green",
+        "colorTrack": "green",
+        "colorThumb": "green",
+        "showTextField": false,
+        "x": 160,
+        "y": 1000,
+        "wires": [
+            [
+                "13b47d4bb568e021"
+            ]
+        ]
+    },
+    {
+        "id": "70bf98ea58fecb8b",
+        "type": "ui-slider",
+        "z": "d155d91e31080b0d",
+        "group": "dd8ac307c9ae8899",
+        "name": "Durata irrigazione",
+        "label": "Durata irrigazione (s)",
+        "tooltip": "",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "true",
+        "min": "1",
+        "max": "10",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "green",
+        "colorTrack": "green",
+        "colorThumb": "green",
+        "showTextField": false,
+        "x": 170,
+        "y": 960,
+        "wires": [
+            [
+                "7005e4b6364ae8a9"
+            ]
+        ]
+    },
+    {
+        "id": "e24122a58c68c279",
+        "type": "inject",
+        "z": "d155d91e31080b0d",
+        "name": "Attiva Notte",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 22 * * *",
+        "once": false,
+        "onceDelay": "60",
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 170,
+        "y": 1060,
+        "wires": [
+            [
+                "5933f3984ecffac2"
+            ]
+        ]
+    },
+    {
+        "id": "59a623e15a314873",
+        "type": "inject",
+        "z": "d155d91e31080b0d",
+        "name": "Disattiva Notte",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 07 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 180,
+        "y": 1100,
+        "wires": [
+            [
+                "5933f3984ecffac2"
+            ]
+        ]
+    },
+    {
+        "id": "5933f3984ecffac2",
+        "type": "mqtt out",
+        "z": "d155d91e31080b0d",
+        "name": "NightMode",
+        "topic": "plantcare/comando/notte",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a53d8c0790e03cbc",
+        "x": 470,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "d4f6031f08906df9",
+        "type": "mqtt in",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "topic": "plantcare/stato",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "a53d8c0790e03cbc",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 180,
+        "wires": [
+            [
+                "950a2fba41a9d10d"
+            ]
+        ]
+    },
+    {
+        "id": "e50b8050f9ee4e27",
+        "type": "ui-progress",
+        "z": "d155d91e31080b0d",
+        "group": "e05509f1eafc86fd",
+        "name": "Luminosità rilevata",
+        "label": "Luminosità rilevata",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "color": "yellow",
+        "className": "",
+        "x": 790,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "23ebb0ddb2beb58b",
+        "type": "ui-gauge",
+        "z": "d155d91e31080b0d",
+        "name": "Umidità Terreno",
+        "group": "e05509f1eafc86fd",
+        "order": 6,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "6",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Umidità terreno",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#00eeff",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#2ea4ff",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "70",
+                "color": "#004cff",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": "20",
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 780,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "950a2fba41a9d10d",
+        "type": "json",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 290,
+        "y": 180,
+        "wires": [
+            [
+                "b02bc57949dfd01c",
+                "ebba709fa1516fa8",
+                "7522bc420906be5d",
+                "81c1e5584962512e",
+                "e7239ea0b8db1233",
+                "11cba58b17c73e68",
+                "32fdd5b07be77f9d"
+            ]
+        ]
+    },
+    {
+        "id": "b02bc57949dfd01c",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.stato",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 20,
+        "wires": [
+            [
+                "21bee3cb0e13058b"
+            ]
+        ]
+    },
+    {
+        "id": "ebba709fa1516fa8",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.soilhum",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 260,
+        "wires": [
+            [
+                "23ebb0ddb2beb58b"
+            ]
+        ]
+    },
+    {
+        "id": "7522bc420906be5d",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.lum",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 340,
+        "wires": [
+            [
+                "e50b8050f9ee4e27"
+            ]
+        ]
+    },
+    {
+        "id": "1cad3d07a015b55c",
+        "type": "mqtt out",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "topic": "plantcare/comando/pompa",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a53d8c0790e03cbc",
+        "x": 480,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "63d1d682bbcdf990",
+        "type": "mqtt out",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "topic": "plantcare/comando/mode",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a53d8c0790e03cbc",
+        "x": 470,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "7005e4b6364ae8a9",
+        "type": "mqtt out",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "topic": "plantcare/comando/setduration",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a53d8c0790e03cbc",
+        "x": 490,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "13b47d4bb568e021",
+        "type": "mqtt out",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "topic": "plantcare/comando/sethumidity",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a53d8c0790e03cbc",
+        "x": 490,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "f0989a7a383a8e95",
+        "type": "mqtt in",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "topic": "plantcare/ir",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a53d8c0790e03cbc",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 680,
+        "wires": [
+            [
+                "fb67778be28d0854"
+            ]
+        ]
+    },
+    {
+        "id": "81c1e5584962512e",
+        "type": "switch",
+        "z": "d155d91e31080b0d",
+        "name": "HighTemp",
+        "property": "payload.temperature",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gte",
+                "v": "30",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 520,
+        "y": 420,
+        "wires": [
+            [
+                "6eda36f9b4258d86"
+            ]
+        ]
+    },
+    {
+        "id": "a7e7dd67faa78532",
+        "type": "ui_toast",
+        "z": "d155d91e31080b0d",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "Cancel",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "High Temp",
+        "x": 870,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "e7239ea0b8db1233",
+        "type": "switch",
+        "z": "d155d91e31080b0d",
+        "name": "HighHum",
+        "property": "payload.humidity",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "75",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 520,
+        "y": 480,
+        "wires": [
+            [
+                "da6662f5ccec5e5a"
+            ]
+        ]
+    },
+    {
+        "id": "8a99f7b24510f3e2",
+        "type": "ui_toast",
+        "z": "d155d91e31080b0d",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "HighHum",
+        "x": 880,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "6eda36f9b4258d86",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Attenzione: Temperatura elevata!",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "Allarme Temperatura",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 680,
+        "y": 420,
+        "wires": [
+            [
+                "a7e7dd67faa78532",
+                "9915a6fe19531a75"
+            ]
+        ]
+    },
+    {
+        "id": "da6662f5ccec5e5a",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Attenzione: Umidità elevata!",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "Allarme Umidità",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 720,
+        "y": 480,
+        "wires": [
+            [
+                "8a99f7b24510f3e2",
+                "9915a6fe19531a75"
+            ]
+        ]
+    },
+    {
+        "id": "9915a6fe19531a75",
+        "type": "remote-notification",
+        "z": "d155d91e31080b0d",
+        "confignode": "b9f5fddb8dad0ad8",
+        "name": "Notifiche",
+        "notificationTitle": "topic",
+        "notificationTitleType": "msg",
+        "notificationBody": "payload",
+        "notificationBodyType": "msg",
+        "notificationSound": "default",
+        "notificationSoundComputed": "payload.sound",
+        "notificationSoundComputedType": "msg",
+        "notificationHighPriority": false,
+        "output": 1,
+        "x": 1080,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "11cba58b17c73e68",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 100,
+        "wires": [
+            [
+                "4705b56f3331d754"
+            ]
+        ]
+    },
+    {
+        "id": "32fdd5b07be77f9d",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.humidity",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 180,
+        "wires": [
+            [
+                "58d5bafb421f2452"
+            ]
+        ]
+    },
+    {
+        "id": "4705b56f3331d754",
+        "type": "ui-gauge",
+        "z": "d155d91e31080b0d",
+        "name": "Temperatura",
+        "group": "e05509f1eafc86fd",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Temperatura",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "° C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": "16",
+        "sizeGap": "5",
+        "sizeKeyThickness": "10",
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 770,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "58d5bafb421f2452",
+        "type": "ui-gauge",
+        "z": "d155d91e31080b0d",
+        "name": "Umidità",
+        "group": "e05509f1eafc86fd",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Umidità",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 760,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "21bee3cb0e13058b",
+        "type": "ui-progress",
+        "z": "d155d91e31080b0d",
+        "group": "e05509f1eafc86fd",
+        "name": "Salute Piantina",
+        "label": "Salute Piantina",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "color": "#008000",
+        "className": "",
+        "x": 780,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "7bc4b35bee8683d5",
+        "type": "ui-chart",
+        "z": "d155d91e31080b0d",
+        "g": "1c7f264bfa2dfa21",
+        "group": "f9257c659e28e263",
+        "name": "Consumo acqua (ultimi x giorni)",
+        "label": "Consumo acqua (ultima settimana)",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 230,
+        "y": 1280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cdd4b28c57a75450",
+        "type": "ui-chart",
+        "z": "d155d91e31080b0d",
+        "g": "1c7f264bfa2dfa21",
+        "group": "f9257c659e28e263",
+        "name": "Temperatura (ultima settimana)",
+        "label": "Temperatura (ultima settimana)",
+        "order": 2,
+        "chartType": "area",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 230,
+        "y": 1320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f0e2efb103f7933a",
+        "type": "ui-group",
+        "name": "Mode",
+        "page": "3ac379f040cc027b",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1d68c52ce9b39ec8",
+        "type": "ui-group",
+        "name": "Comandi ",
+        "page": "3ac379f040cc027b",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "bd0df132f7213cdf",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "dd8ac307c9ae8899",
+        "type": "ui-group",
+        "name": "Soglie",
+        "page": "3ac379f040cc027b",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a53d8c0790e03cbc",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "mqtt-dashboard.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e05509f1eafc86fd",
+        "type": "ui-group",
+        "name": "Benvenuto in PlantCare!",
+        "page": "51ccef9c39ceb1ad",
+        "width": 6,
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "b9f5fddb8dad0ad8",
+        "type": "remote-config",
+        "name": "PlantCare UI",
+        "host": "localhost",
+        "protocol": "http",
+        "port": "1880",
+        "baseurl": "/dashboard",
+        "instancehash": "6zpib2ncu3hqih8utz6busevla5rggv1wshgtfsbpq685m6ajvob0iun9qta6d2o",
+        "server": "nodered02.remote-red.com",
+        "region": "de",
+        "customerhash": "",
+        "p2p": true
+    },
+    {
+        "id": "f9257c659e28e263",
+        "type": "ui-group",
+        "name": "Ambiente",
+        "page": "6c516c2aa0ba34e2",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "3ac379f040cc027b",
+        "type": "ui-page",
+        "name": "Controlli ",
+        "ui": "bd0df132f7213cdf",
+        "path": "/page2",
+        "icon": "tune",
+        "layout": "grid",
+        "theme": "615b566e71231171",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "51ccef9c39ceb1ad",
+        "type": "ui-page",
+        "name": "Home",
+        "ui": "bd0df132f7213cdf",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "615b566e71231171",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6c516c2aa0ba34e2",
+        "type": "ui-page",
+        "name": "Statistiche",
+        "ui": "bd0df132f7213cdf",
+        "path": "/page3",
+        "icon": "poll",
+        "layout": "grid",
+        "theme": "615b566e71231171",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "615b566e71231171",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#136e07",
+            "primary": "#0d74ce",
+            "bgPage": "#ffffff",
+            "groupBg": "#ffffff",
+            "groupOutline": "#bfbfbf"
+        },
+        "sizes": {
+            "density": "comfortable",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "e57282874f99d54c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0",
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-remote": "3.1.0"
+        }
+    }
+]
