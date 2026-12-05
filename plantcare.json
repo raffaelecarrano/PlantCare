@@ -8,28 +8,6 @@
         "env": []
     },
     {
-        "id": "1c7f264bfa2dfa21",
-        "type": "group",
-        "z": "d155d91e31080b0d",
-        "style": {
-            "stroke": "#b2aca2",
-            "stroke-opacity": "1",
-            "fill": "none",
-            "fill-opacity": "1",
-            "label": true,
-            "label-position": "nw",
-            "color": "#dfdcd7"
-        },
-        "nodes": [
-            "7bc4b35bee8683d5",
-            "cdd4b28c57a75450"
-        ],
-        "x": 74,
-        "y": 1239,
-        "w": 312,
-        "h": 122
-    },
-    {
         "id": "aafbe2cf7db809b3",
         "type": "ui-switch",
         "z": "d155d91e31080b0d",
@@ -390,7 +368,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "payload.stato",
+                "to": "payload.health",
                 "tot": "msg"
             }
         ],
@@ -559,7 +537,7 @@
         "type": "switch",
         "z": "d155d91e31080b0d",
         "name": "HighTemp",
-        "property": "payload.temperature",
+        "property": "payload.temp",
         "propertyType": "msg",
         "rules": [
             {
@@ -603,7 +581,7 @@
         "type": "switch",
         "z": "d155d91e31080b0d",
         "name": "HighHum",
-        "property": "payload.humidity",
+        "property": "payload.hum",
         "propertyType": "msg",
         "rules": [
             {
@@ -727,8 +705,8 @@
         "notificationSoundComputedType": "msg",
         "notificationHighPriority": false,
         "output": 1,
-        "x": 1080,
-        "y": 440,
+        "x": 1180,
+        "y": 700,
         "wires": [
             []
         ]
@@ -743,7 +721,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "payload.temperature",
+                "to": "payload.temp",
                 "tot": "msg"
             }
         ],
@@ -756,7 +734,8 @@
         "y": 100,
         "wires": [
             [
-                "4705b56f3331d754"
+                "4705b56f3331d754",
+                "cdd4b28c57a75450"
             ]
         ]
     },
@@ -770,7 +749,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "payload.humidity",
+                "to": "payload.hum",
                 "tot": "msg"
             }
         ],
@@ -874,101 +853,58 @@
         "wires": []
     },
     {
-        "id": "7bc4b35bee8683d5",
-        "type": "ui-chart",
+        "id": "5d91e692dcdc766c",
+        "type": "mqtt in",
         "z": "d155d91e31080b0d",
-        "g": "1c7f264bfa2dfa21",
-        "group": "f9257c659e28e263",
-        "name": "Consumo acqua (ultimi x giorni)",
-        "label": "Consumo acqua (ultima settimana)",
-        "order": 1,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "",
-        "ymax": "",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "3600",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": "5",
-        "height": "4",
-        "className": "",
-        "interpolation": "linear",
-        "x": 230,
-        "y": 1280,
+        "name": "plantcare/stats",
+        "topic": "plantcare/stats",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "a53d8c0790e03cbc",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 740,
         "wires": [
-            []
+            [
+                "18f2ecd5d7d705e0"
+            ]
         ]
     },
     {
         "id": "cdd4b28c57a75450",
         "type": "ui-chart",
         "z": "d155d91e31080b0d",
-        "g": "1c7f264bfa2dfa21",
         "group": "f9257c659e28e263",
         "name": "Temperatura (ultima settimana)",
         "label": "Temperatura (ultima settimana)",
-        "order": 2,
-        "chartType": "area",
+        "order": 1,
+        "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
-        "xAxisLabel": "",
+        "xAxisLabel": "giorni",
         "xAxisProperty": "",
         "xAxisPropertyType": "timestamp",
         "xAxisType": "time",
         "xAxisFormat": "",
-        "xAxisFormatType": "auto",
+        "xAxisFormatType": "{d}/{M}",
         "xmin": "",
         "xmax": "",
-        "yAxisLabel": "",
+        "yAxisLabel": "°C",
         "yAxisProperty": "payload",
         "yAxisPropertyType": "msg",
-        "ymin": "",
-        "ymax": "",
+        "ymin": "0",
+        "ymax": "50",
         "bins": 10,
         "action": "append",
         "stackSeries": false,
         "pointShape": "circle",
         "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "3600",
+        "showLegend": false,
+        "removeOlder": "7",
+        "removeOlderUnit": "86400",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -990,13 +926,102 @@
         ],
         "gridColorDefault": true,
         "width": "5",
-        "height": "4",
+        "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 230,
-        "y": 1320,
+        "x": 1070,
+        "y": 140,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "7bc4b35bee8683d5",
+        "type": "ui-chart",
+        "z": "d155d91e31080b0d",
+        "group": "f9257c659e28e263",
+        "name": "Consumo acqua (ultima settimana)",
+        "label": "Consumo acqua (ultima settimana)",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "giorni",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{d}/{M}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "litri",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "10",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": "7",
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 680,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "18f2ecd5d7d705e0",
+        "type": "change",
+        "z": "d155d91e31080b0d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.ultimi_litri",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 380,
+        "y": 740,
+        "wires": [
+            [
+                "7bc4b35bee8683d5"
+            ]
         ]
     },
     {
@@ -1131,7 +1156,7 @@
     {
         "id": "f9257c659e28e263",
         "type": "ui-group",
-        "name": "Ambiente",
+        "name": "Storico Dati",
         "page": "6c516c2aa0ba34e2",
         "width": 6,
         "height": 1,
@@ -1275,7 +1300,7 @@
         }
     },
     {
-        "id": "e57282874f99d54c",
+        "id": "3e53579cb82faf4a",
         "type": "global-config",
         "env": [],
         "modules": {
