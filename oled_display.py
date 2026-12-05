@@ -49,16 +49,44 @@ class OledDisplay:
 
     def set_error(self, msg):
         self.last_error = msg if msg else "Nessun Errore"
+        
+        
+    def draw_logo(self, byte_array, w=128, h=64, fmt=framebuf.MONO_HLSB, delay_ms=1000):
+        if byte_array:
+            self.oled.fill(0)
+            fb = framebuf.FrameBuffer(byte_array, w, h, fmt)
+            x = max(0, (self.width - w) // 2)
+            y = max(0, (self.height - h) // 2)
+            self.oled.blit(fb, x, y)
+            self.oled.show()
+            if delay_ms > 0:
+                import time
+                time.sleep_ms(delay_ms)
+                
+
+    def show_boot_status(self, lines, delay_ms=0):
+        self.oled.fill(0)
+        y = 6
+        for line in lines:
+            self.oled.text(str(line)[:16], 0, y, 1)
+            y += 14
+        self.oled.show()
+        if delay_ms > 0:
+            import time
+            time.sleep_ms(delay_ms)
+            
 
     def draw_icon(self, byte_array, x, y, w=16, h=16):
         if byte_array:
             fb = framebuf.FrameBuffer(byte_array, w, h, framebuf.MONO_HLSB)
             self.oled.blit(fb, x, y)
+            
 
     def draw_plant(self, byte_array, x=0, y=8, w=128, h=56):
         if byte_array:
             fb = framebuf.FrameBuffer(byte_array, w, h, framebuf.MONO_VLSB)
             self.oled.blit(fb, x, y)
+            
 
     def draw_top_bar(self, wifi_ok, mqtt_ok, is_night, water_ok, is_auto):
         if self.icons["wifi_on"]:
@@ -73,6 +101,7 @@ class OledDisplay:
             self.oled.text("N" if is_night else "D", 40, 4, 1)
             self.oled.text("H2O" if water_ok else "ERR", 84, 4, 1)
             self.oled.text("A" if is_auto else "M", 116, 4, 1)
+
 
     def render(
         self,
