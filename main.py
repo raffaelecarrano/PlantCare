@@ -46,7 +46,7 @@ PIN_SOIL = 35 #cavo viola
 #buzzer
 PIN_BUZZER = 12 #cavo viola
 
-#pompino
+#pompa
 PIN_POMPA_RELE = 16 #cavo arancione
 PIN_OLED_SDA = 21
 PIN_OLED_SCL = 22
